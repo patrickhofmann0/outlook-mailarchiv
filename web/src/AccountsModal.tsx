@@ -4,8 +4,16 @@ import FolderPicker from './FolderPicker'
 import Modal from './Modal'
 
 export default function AccountsModal({
-  accounts, clientIdSet, onClose, onChanged,
-}: { accounts: Account[]; clientIdSet: boolean; onClose: () => void; onChanged: () => void }) {
+  accounts,
+  clientIdSet,
+  onClose,
+  onChanged,
+}: {
+  accounts: Account[]
+  clientIdSet: boolean
+  onClose: () => void
+  onChanged: () => void
+}) {
   const [flow, setFlow] = useState<ConnectStart | null>(null)
   const [msg, setMsg] = useState('')
   const [err, setErr] = useState('')
@@ -57,8 +65,15 @@ export default function AccountsModal({
       <FolderPicker
         accountId={pick.id}
         email={pick.email}
-        onClose={() => { setPick(null); onChanged() }}
-        onSaved={() => { setPick(null); setMsg('Ordnerauswahl gespeichert. Die Synchronisation startet jetzt.'); onChanged() }}
+        onClose={() => {
+          setPick(null)
+          onChanged()
+        }}
+        onSaved={() => {
+          setPick(null)
+          setMsg('Ordnerauswahl gespeichert. Die Synchronisation startet jetzt.')
+          onChanged()
+        }}
       />
     )
   }
@@ -69,15 +84,29 @@ export default function AccountsModal({
         <div className="space-y-3">
           <p className="text-sm">
             1. Öffne{' '}
-            <a className="text-blue-600 underline" href={flow.verification_uri} target="_blank" rel="noreferrer">{flow.verification_uri}</a>
+            <a className="text-blue-600 underline" href={flow.verification_uri} target="_blank" rel="noreferrer">
+              {flow.verification_uri}
+            </a>
           </p>
           <p className="text-sm">2. Gib diesen Code ein:</p>
           <div className="flex items-center gap-2">
             <code className="rounded bg-slate-100 px-4 py-2 text-2xl font-bold tracking-widest dark:bg-slate-700">{flow.user_code}</code>
-            <button className="btn" onClick={() => navigator.clipboard?.writeText(flow.user_code)}>Kopieren</button>
+            <button className="btn" onClick={() => navigator.clipboard?.writeText(flow.user_code)}>
+              Kopieren
+            </button>
           </div>
-          <p className="text-sm text-slate-500">3. Melde dich an und bestätige den Zugriff (nur Lesen). Dieses Fenster aktualisiert sich automatisch …</p>
-          <button className="btn" onClick={() => { window.clearInterval(timer.current); setFlow(null) }}>Abbrechen</button>
+          <p className="text-sm text-slate-500">
+            3. Melde dich an und bestätige den Zugriff (nur Lesen). Dieses Fenster aktualisiert sich automatisch …
+          </p>
+          <button
+            className="btn"
+            onClick={() => {
+              window.clearInterval(timer.current)
+              setFlow(null)
+            }}
+          >
+            Abbrechen
+          </button>
         </div>
       ) : (
         <div className="space-y-3">
@@ -87,14 +116,21 @@ export default function AccountsModal({
               <div className="min-w-0 text-sm">
                 <div className="truncate font-medium">{a.email}</div>
                 <div className="text-xs text-slate-500">
-                  {a.email_count.toLocaleString('de-DE')} E-Mails · letzter Sync: {a.last_sync_at ? formatDate(a.last_sync_at, true) : 'noch nie'}
+                  {a.email_count.toLocaleString('de-DE')} E-Mails · letzter Sync:{' '}
+                  {a.last_sync_at ? formatDate(a.last_sync_at, true) : 'noch nie'}
                 </div>
-                {!a.setup_done && <div className="text-xs text-amber-600">⚙ Ordnerauswahl ausstehend – es wird noch nichts synchronisiert</div>}
+                {!a.setup_done && (
+                  <div className="text-xs text-amber-600">⚙ Ordnerauswahl ausstehend – es wird noch nichts synchronisiert</div>
+                )}
                 {a.last_error && <div className="text-xs text-red-600">{a.last_error}</div>}
               </div>
               <div className="flex shrink-0 flex-col gap-1">
-                <button className={`btn ${a.setup_done ? '' : 'btn-primary'}`} onClick={() => setPick({ id: a.id, email: a.email })}>Ordner</button>
-                <button className="btn btn-danger" onClick={() => remove(a)}>Entfernen</button>
+                <button className={`btn ${a.setup_done ? '' : 'btn-primary'}`} onClick={() => setPick({ id: a.id, email: a.email })}>
+                  Ordner
+                </button>
+                <button className="btn btn-danger" onClick={() => remove(a)}>
+                  Entfernen
+                </button>
               </div>
             </div>
           ))}
@@ -105,7 +141,9 @@ export default function AccountsModal({
           )}
           {msg && <p className="text-sm text-green-600">{msg}</p>}
           {err && <p className="text-sm text-red-600">{err}</p>}
-          <button className="btn btn-primary" disabled={!clientIdSet} onClick={start}>+ Microsoft-Konto hinzufügen</button>
+          <button className="btn btn-primary" disabled={!clientIdSet} onClick={start}>
+            + Microsoft-Konto hinzufügen
+          </button>
         </div>
       )}
     </Modal>

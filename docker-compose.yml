@@ -11,7 +11,7 @@ services:
     mem_limit: 128m
     environment:
       # Pflicht: Anwendungs-(Client-)ID deiner Microsoft-Entra-App (siehe README)
-      CLIENT_ID: "d793d9de-fd7f-4fc1-84b5-f58f62cde389"
+      CLIENT_ID: "xxxxx"
       # Optional: "consumers" (nur private Konten, Standard), "common" oder "organizations"
       # AUTHORITY: consumers
       # Optional: Einrichtungsschlüssel – schützt die Erst-Einrichtung (Anlegen des Admins)

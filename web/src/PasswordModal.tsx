@@ -39,13 +39,33 @@ export default function PasswordModal({ onClose, forced }: Props) {
             Bitte lege jetzt ein eigenes Passwort fest (das bisherige ist dem Administrator bekannt).
           </p>
         )}
-        <input className="input" type="password" placeholder={forced ? 'Vorläufiges Passwort' : 'Aktuelles Passwort'} autoComplete="current-password" value={oldPw} onChange={(e) => setOld(e.target.value)} />
-        <input className="input" type="password" placeholder="Neues Passwort (mind. 8 Zeichen)" autoComplete="new-password" value={newPw} onChange={(e) => setNew(e.target.value)} />
+        <input
+          className="input"
+          type="password"
+          placeholder={forced ? 'Vorläufiges Passwort' : 'Aktuelles Passwort'}
+          autoComplete="current-password"
+          value={oldPw}
+          onChange={(e) => setOld(e.target.value)}
+        />
+        <input
+          className="input"
+          type="password"
+          placeholder="Neues Passwort (mind. 8 Zeichen)"
+          autoComplete="new-password"
+          value={newPw}
+          onChange={(e) => setNew(e.target.value)}
+        />
         {msg && <p className="text-sm text-green-600">{msg}</p>}
         {err && <p className="text-sm text-red-600">{err}</p>}
         <div className="flex gap-2">
-          <button className="btn btn-primary" disabled={!oldPw || !newPw}>Speichern</button>
-          {forced && <button type="button" className="btn" onClick={forced.onLogout}>Abmelden</button>}
+          <button className="btn btn-primary" disabled={!oldPw || !newPw}>
+            Speichern
+          </button>
+          {forced && (
+            <button type="button" className="btn" onClick={forced.onLogout}>
+              Abmelden
+            </button>
+          )}
         </div>
       </form>
     </Modal>
