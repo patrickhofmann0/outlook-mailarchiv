@@ -1,0 +1,6 @@
+.devcontainer @patrickhofmann0
+.github @patrickhofmann0
+Dockerfile @patrickhofmann0
+docker-compose.yml @patrickhofmann0
+go.mod @patrickhofmann0
+go.sum @patrickhofmann0

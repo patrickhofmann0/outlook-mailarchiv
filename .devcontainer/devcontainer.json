@@ -1,0 +1,35 @@
+{
+  "name": "outlook-mailarchiv",
+  "dockerComposeFile": ["docker-compose.yml"],
+  "service": "dev",
+  "runServices": ["dev"],
+  "workspaceFolder": "/workspaces/outlook-mailarchiv",
+  "remoteUser": "vscode",
+  "initializeCommand": "bash .devcontainer/initialize.sh",
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "22" }
+  },
+  "forwardPorts": [8080, 5173],
+  "portsAttributes": {
+    "8080": { "label": "Mailarchiv (Go)" },
+    "5173": { "label": "Vite Dev-Server" }
+  },
+  "customizations": {
+    "jetbrains": {
+      "backend": "IntelliJ",
+      "plugins": ["org.jetbrains.plugins.go"]
+    },
+    "vscode": {
+      "extensions": ["golang.go", "dbaeumer.vscode-eslint", "bradlc.vscode-tailwindcss"],
+      "settings": {
+        "go.formatTool": "default",
+        "terminal.integrated.defaultProfile.linux": "zsh",
+        "terminal.integrated.sendKeybindingsToShell": true,
+        "terminal.integrated.minimumContrastRatio": 1,
+        "terminal.integrated.gpuAcceleration": "on",
+        "terminal.integrated.defaultLocation": "editor"
+      }
+    }
+  }
+}

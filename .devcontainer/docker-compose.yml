@@ -1,0 +1,40 @@
+# Entwicklungs-Container. Relative Pfade beziehen sich auf dieses Verzeichnis (.devcontainer).
+name: mailarchiv-dev
+services:
+  dev:
+    # Das Image baut initialize.sh vorab mit "docker build". Ein build-Abschnitt
+    # hier würde VS Code über "docker compose build" (buildx bake) bauen lassen,
+    # was ab Compose v5 am generierten Dockerfile unter /tmp scheitert.
+    image: mailarchiv-devcontainer
+    pull_policy: never
+    command: sleep infinity
+    environment:
+      DATA_DIR: /workspaces/outlook-mailarchiv/data
+      LISTEN_ADDR: ":8080"
+      # Optional: auf dem Host setzen (Client-ID der Entra-App, siehe README)
+      CLIENT_ID: ${CLIENT_ID:-}
+      # Dateinamen der .eml-Dateien folgen der lokalen Zeitzone
+      TZ: Europe/Berlin
+    volumes:
+      - ..:/workspaces/outlook-mailarchiv:cached
+      - go-mod-cache:/go/pkg/mod
+      # Datenbank von opencode (Sitzungen und Anmeldung). opencode V2 speichert
+      # Zugangsdaten in SQLite statt in auth.json; nach einmaligem
+      # "opencode auth login" bleibt die Anmeldung über Rebuilds erhalten.
+      # Bewusst getrennt vom Host, damit nicht zwei Dienste dieselbe DB nutzen.
+      - opencode-data:/home/vscode/.local/share/opencode
+      # Terminal-Einstellungen vom Host (Theme, Tastenkürzel usw.).
+      # create_host_path: false lässt den Start scheitern, statt ein leeres
+      # Verzeichnis anzulegen, falls die Datei fehlt.
+      - type: bind
+        source: ${HOME}/.config/opencode/cli.json
+        target: /home/vscode/.config/opencode/cli.json
+        read_only: true
+        bind:
+          create_host_path: false
+      # Harte Verbote für opencode im Container (siehe Datei).
+      - ./opencode.jsonc:/home/vscode/.config/opencode/opencode.jsonc:ro
+
+volumes:
+  go-mod-cache:
+  opencode-data:

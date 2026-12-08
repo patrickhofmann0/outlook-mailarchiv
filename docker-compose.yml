@@ -1,0 +1,22 @@
+services:
+  mailarchiv:
+    # Ersetze OWNER/REPO durch dein GitHub-Repository (kleingeschrieben), z. B. ghcr.io/patrick/outlook-mailarchiv
+    # image: ghcr.io/OWNER/REPO:latest
+    image: mailarchiv:latest
+    container_name: mailarchiv
+    restart: unless-stopped
+    ports:
+    volumes:
+      - ./data:/data
+    mem_limit: 128m
+    environment:
+      # Pflicht: Anwendungs-(Client-)ID deiner Microsoft-Entra-App (siehe README)
+      CLIENT_ID: "d793d9de-fd7f-4fc1-84b5-f58f62cde389"
+      # Optional: "consumers" (nur private Konten, Standard), "common" oder "organizations"
+      # AUTHORITY: consumers
+      # Optional: Einrichtungsschlüssel – schützt die Erst-Einrichtung (Anlegen des Admins)
+      # ADMIN_PASSWORD: "ein-langes-geheimes-passwort"
+      SYNC_INTERVAL_MIN: "15"
+      TZ: Europe/Berlin
+    # Synology: Eigene UID/GID des Ordners ./data verwenden, falls Rechte-Probleme auftreten
+    # user: "1026:100"
