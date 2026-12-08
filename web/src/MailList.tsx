@@ -6,7 +6,9 @@ function Snippet({ s }: { s: string }) {
     <>
       {parts.map((p, i) =>
         p.startsWith('\x01') ? (
-          <mark key={i} className="rounded bg-yellow-200 px-0.5 text-inherit dark:bg-yellow-700/60">{p.slice(1, -1)}</mark>
+          <mark key={i} className="rounded bg-yellow-200 px-0.5 text-inherit dark:bg-yellow-700/60">
+            {p.slice(1, -1)}
+          </mark>
         ) : (
           <span key={i}>{p}</span>
         ),
@@ -16,7 +18,11 @@ function Snippet({ s }: { s: string }) {
 }
 
 export default function MailList({
-  data, loading, selected, onSelect, onPage,
+  data,
+  loading,
+  selected,
+  onSelect,
+  onPage,
 }: {
   data: EmailList | null
   loading: boolean
@@ -46,7 +52,9 @@ export default function MailList({
               {m.has_attachments && '📎 '}
               {m.subject || '(Kein Betreff)'}
             </div>
-            <div className="line-clamp-2 text-xs text-slate-500 dark:text-slate-400"><Snippet s={m.snippet} /></div>
+            <div className="line-clamp-2 text-xs text-slate-500 dark:text-slate-400">
+              <Snippet s={m.snippet} />
+            </div>
             <div className="mt-0.5 flex gap-1 text-[10px] text-slate-500">
               <span className="rounded bg-slate-200 px-1 dark:bg-slate-700">{m.folder}</span>
               {m.deleted_in_source && <span className="rounded bg-amber-200 px-1 text-amber-900">gelöscht</span>}
@@ -55,9 +63,15 @@ export default function MailList({
         ))}
       </div>
       <div className="flex items-center justify-between border-t border-slate-200 px-3 py-2 text-sm dark:border-slate-700">
-        <button className="btn" disabled={data.page <= 1} onClick={() => onPage(data.page - 1)}>‹</button>
-        <span className="text-slate-500">{data.total.toLocaleString('de-DE')} Treffer · Seite {data.page}/{pages}</span>
-        <button className="btn" disabled={data.page >= pages} onClick={() => onPage(data.page + 1)}>›</button>
+        <button className="btn" disabled={data.page <= 1} onClick={() => onPage(data.page - 1)}>
+          ‹
+        </button>
+        <span className="text-slate-500">
+          {data.total.toLocaleString('de-DE')} Treffer · Seite {data.page}/{pages}
+        </span>
+        <button className="btn" disabled={data.page >= pages} onClick={() => onPage(data.page + 1)}>
+          ›
+        </button>
       </div>
     </div>
   )
