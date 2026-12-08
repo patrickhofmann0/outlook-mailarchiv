@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # ---- 1) React-Frontend (läuft nativ auf der Build-Plattform) ----
-FROM --platform=$BUILDPLATFORM node:22-alpine AS web
+FROM --platform=$BUILDPLATFORM node:26-alpine AS web
 WORKDIR /src/web
 COPY web/package.json web/package-lock.json ./
 RUN npm ci --no-audit --no-fund
@@ -23,7 +23,7 @@ RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH \
     go build -trimpath -ldflags="-s -w" -o /out/mailarchiv ./cmd/mailarchiv
 
 # ---- 3) Minimales Runtime-Image ----
-FROM alpine:3.21 AS certs
+FROM alpine:3.25 AS certs
 RUN apk add --no-cache ca-certificates
 
 FROM scratch
