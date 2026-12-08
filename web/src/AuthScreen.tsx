@@ -33,10 +33,30 @@ export default function AuthScreen({ info, onDone }: { info: SessionInfo; onDone
             Ersteinrichtung: Lege den Administrator an. Dieser Benutzer verwaltet weitere Benutzer.
           </p>
         )}
-        <input className="input" placeholder="Benutzername" autoFocus autoComplete="username" value={username} onChange={(e) => setUsername(e.target.value)} />
-        <input className="input" type="password" placeholder={setup ? 'Passwort (mind. 8 Zeichen)' : 'Passwort'} autoComplete={setup ? 'new-password' : 'current-password'} value={password} onChange={(e) => setPassword(e.target.value)} />
+        <input
+          className="input"
+          placeholder="Benutzername"
+          autoFocus
+          autoComplete="username"
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+        />
+        <input
+          className="input"
+          type="password"
+          placeholder={setup ? 'Passwort (mind. 8 Zeichen)' : 'Passwort'}
+          autoComplete={setup ? 'new-password' : 'current-password'}
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
         {setup && info.setup_key_required && (
-          <input className="input" type="password" placeholder="Einrichtungsschlüssel (ADMIN_PASSWORD)" value={key} onChange={(e) => setKey(e.target.value)} />
+          <input
+            className="input"
+            type="password"
+            placeholder="Einrichtungsschlüssel (ADMIN_PASSWORD)"
+            value={key}
+            onChange={(e) => setKey(e.target.value)}
+          />
         )}
         {err && <p className="text-sm text-red-600">{err}</p>}
         <button className="btn btn-primary w-full" disabled={busy || !username || !password}>

@@ -123,6 +123,8 @@ Noch nicht umgesetzte Punkte (Robustheit, Mandantentrennung, Token-Verschlüssel
 ```bash
 # Frontend
 cd web && npm install && npm run dev        # Dev-Server, proxyt /api auf :8080
+npm run format                               # Prettier (CI prüft mit format:check)
+npm test                                     # Frontend-Tests (Vitest)
 
 # Backend (Go 1.26+)
 cd web && npm run build                      # schreibt nach internal/web/dist
