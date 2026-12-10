@@ -38,8 +38,8 @@ jobs:
           retention-days: 1
 
   backend:
-    needs: frontend
     runs-on: ubuntu-latest
+    needs: frontend
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
@@ -58,3 +58,35 @@ jobs:
       - run: go mod verify
       - run: go vet ./...
       - run: go test ./...
+
+  devcontainer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Die Compose-Datei bindet die Terminal-Einstellungen des Hosts ein (create_host_path: false)
+      # und initialize.sh verlangt sie; auf dem Runner genügt eine leere Datei.
+      - name: opencode-Hostkonfiguration anlegen
+        run: |
+          mkdir -p "$HOME/.config/opencode"
+          echo '{}' > "$HOME/.config/opencode/cli.json"
+
+      # devcontainers/ci führt initializeCommand nicht aus. Das Image mailarchiv-devcontainer
+      # (siehe docker-compose.yml, pull_policy: never) muss deshalb vorab lokal gebaut werden.
+      - name: Dev-Container-Image bauen
+        run: bash .devcontainer/initialize.sh
+
+      - name: Dev Container bauen und Projekt darin prüfen
+        uses: devcontainers/ci@v0.3
+        with:
+          push: never
+          runCmd: |
+            set -euo pipefail
+            go version
+            node --version
+            go vet ./...
+            go test ./...
+            cd web
+            npm run format:check
+            npm test
+            npx tsc --noEmit

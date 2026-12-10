@@ -1,6 +1,6 @@
 # Entwicklungs-Image: Go 1.26 (wie go.mod und Produktions-Dockerfile) und opencode in fester Version.
 # Node.js 22 kommt über das Dev-Container-Feature in devcontainer.json.
-FROM mcr.microsoft.com/devcontainers/go:1.26
+FROM mcr.microsoft.com/devcontainers/go:2-1
 
 # opencode V2; zum Aktualisieren hier die Version erhöhen und Container neu bauen.
 # Mindestens 2.2.x: ältere Versionen ignorieren die Policies in opencode.jsonc.
