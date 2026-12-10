@@ -71,6 +71,11 @@ jobs:
           mkdir -p "$HOME/.config/opencode"
           echo '{}' > "$HOME/.config/opencode/cli.json"
 
+      # devcontainers/ci führt initializeCommand nicht aus. Das Image mailarchiv-devcontainer
+      # (siehe docker-compose.yml, pull_policy: never) muss deshalb vorab lokal gebaut werden.
+      - name: Dev-Container-Image bauen
+        run: bash .devcontainer/initialize.sh
+
       - name: Dev Container bauen und Projekt darin prüfen
         uses: devcontainers/ci@v0.3
         with:
