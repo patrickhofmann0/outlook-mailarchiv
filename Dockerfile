@@ -10,7 +10,7 @@ COPY web/ ./
 RUN npm run build
 
 # ---- 2) Go-Binary (Cross-Compile, kein QEMU nötig) ----
-FROM --platform=$BUILDPLATFORM golang:1.26-alpine AS build
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine AS build
 ARG TARGETOS
 ARG TARGETARCH
 WORKDIR /src
