@@ -3,6 +3,7 @@ import { Account, api, EmailList, Folder, formatDate, SessionInfo, SyncStatus } 
 import AccountsModal from './AccountsModal'
 import AdminModal from './AdminModal'
 import AuthScreen from './AuthScreen'
+import FolderTree from './FolderTree'
 import MailList from './MailList'
 import MailView from './MailView'
 import PasswordModal from './PasswordModal'
@@ -239,12 +240,7 @@ function Main({ info, onLogout }: { info: SessionInfo; onLogout: () => void }) {
           <button className={sideBtn(folder === '')} onClick={() => pickFolder('')}>
             <span>Alle Ordner</span>
           </button>
-          {folders.map((f) => (
-            <button key={f.name} className={sideBtn(folder === f.name)} onClick={() => pickFolder(f.name)} title={f.name}>
-              <span className="truncate">{f.name}</span>
-              <span className="ml-1 text-xs text-slate-500">{f.count.toLocaleString('de-DE')}</span>
-            </button>
-          ))}
+          <FolderTree folders={folders} selected={folder} onPick={pickFolder} btnClass={sideBtn} />
 
           <div className="mb-1 mt-5 text-xs font-semibold uppercase text-slate-500">Gelöschte Mails</div>
           <select

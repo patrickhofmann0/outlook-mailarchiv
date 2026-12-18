@@ -10,6 +10,11 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends make jq sqlite3 \
     && rm -rf /var/lib/apt/lists/*
 
+# Docker-in-Docker: Das Feature stellt iptables auf legacy um, der Host-Kernel
+# hat aber nur nftables. Ohne diese Einstellung startet dockerd nicht.
+RUN mkdir -p /etc/docker \
+    && echo '{ "firewall-backend": "nftables" }' > /etc/docker/daemon.json
+
 USER vscode
 
 RUN curl -fsSL https://opencode.ai/v2/install \
