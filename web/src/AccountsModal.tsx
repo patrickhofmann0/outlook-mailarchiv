@@ -18,7 +18,7 @@ export default function AccountsModal({
   const [msg, setMsg] = useState('')
   const [err, setErr] = useState('')
   const [pick, setPick] = useState<{ id: number; email: string } | null>(null)
-  const timer = useRef<number>()
+  const timer = useRef<number | undefined>(undefined)
 
   useEffect(() => () => window.clearInterval(timer.current), [])
 
